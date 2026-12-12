@@ -1,0 +1,15 @@
+# Large vendor OS images: keep locally, never commit (see firmware/README.md)
+firmware/**/*.zip
+firmware/**/*.img
+firmware/**/extracted/
+
+# Local device dumps may contain MACs, tokens, WiFi config
+device-dumps/
+
+.DS_Store
+# Discord transcripts: local reference only, never commit or publish
+archive/
+# Vendor documents: local reference only; reference/README.md links to the originals
+reference/*
+!reference/README.md
+firmware/**/*.pdf

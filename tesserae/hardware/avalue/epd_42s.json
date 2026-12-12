@@ -1,0 +1,25 @@
+{
+  "tesserae_compat": "1.x",
+  "id": "avalue_epd_42s",
+  "name": "Avalue EPD-42S / EPD-42T",
+  "vendor": "Avalue",
+  "url": "https://www.avalue.com/en/product/Digital-Paper/Public-Display-Solution/EPD-42T",
+  "icon": "frame-corners",
+  "description": "Avalue EPD-42 series 42\" E Ink signage (ED420TT3 / ED420TE1), 2880x2160 with 16 grey levels, i.MX7D running Android 5.1. Pulls a 16-level greyscale PNG over the v1 REST device API from an Android client app.",
+  "protocol": "circuitpython_generic",
+  "renderers": [
+    "trmnl_png_gray16"
+  ],
+  "panel": {
+    "w": 2880,
+    "h": 2160,
+    "orientation": "landscape",
+    "name": "42\" E Ink, 16-level greyscale",
+    "gamut": "gray_16",
+    "native_w": 2880,
+    "native_h": 2160
+  },
+  "refresh_floor_s": 60,
+  "image_format": "png",
+  "notes_md": "UNVERIFIED ON HARDWARE. Reuses the circuitpython_generic REST flow (discover, approve, poll /frame, POST /status) but swaps its palette renderer for trmnl_png_gray16, because circuitpython_png has no gray_16 palette and would quantise to the 6-colour Spectra palette. The Android client should pair with kind `avalue_epd_42s`, send panel_w 2880 / panel_h 2160 with rotation 0, and call the Avalue framework's View.postInvalidate(101) after each new frame so the EPDC does a full GC16 refresh. Portrait mounting is handled server-side; don't rotate Android itself (ro.sf.hwrotation skews app rendering on this driver)."
+}
